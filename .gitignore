@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# secrets: never commit real credentials (keep a .env.example instead)
+.env
+.env.*
+!.env.example
+
+# logs and OS cruft
+*.log
+Thumbs.db
+.DS_Store
+
+# personal Claude Code settings
+.claude/settings.local.json

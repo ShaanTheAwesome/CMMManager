@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+/* Design system. Palette from the committee: orange, white, black, red.
+   Every colour lives here once; components use the generated utilities,
+   e.g. bg-brand, text-ink, border-line, text-danger.
+
+   Brand orange (#F0650A) was measured from the Chinmaya Mission wordmark. */
+@theme {
+  --color-paper: #fbfaf8; /* page background: near-white */
+  --color-paper-raised: #ffffff; /* cards sitting on the page */
+  --color-ink: #161616; /* main text: near-black */
+  --color-ink-muted: #5c5c5c; /* secondary text */
+  --color-line: #e7e3dd; /* borders and dividers */
+
+  --color-brand: #f0650a; /* orange: buttons, highlights, progress; large text */
+  --color-brand-press: #c24e00; /* an orange button while it is pressed */
+  --color-brand-deep: #b34700; /* darker orange for SMALL text (passes contrast on white) */
+  --color-brand-soft: #fff1e6; /* pale orange tint for backgrounds */
+
+  --color-danger: #c8281e; /* red: overdue, high priority, errors only */
+  --color-danger-soft: #fdecea;
+  --color-danger-fill: #c8281e; /* the Delete button; same in both modes */
+  --color-danger-press: #961a13; /* the Delete button while it is pressed */
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+/* Dark mode: charcoal, same orange. Only the values change, so every component
+   follows without needing its own dark styles. Note that ink becomes light:
+   text on bg-ink must use text-paper-raised, not text-white. */
+:root[data-theme="dark"] {
+  color-scheme: dark; /* dark scrollbars, date pickers and dropdowns */
+
+  --color-paper: #1c1c1e;
+  --color-paper-raised: #27272a;
+  --color-ink: #f4f4f5;
+  --color-ink-muted: #b4b4bb;
+  --color-line: #3f3f46;
+
+  --color-brand-deep: #ff9750; /* lighter here: small orange text on charcoal */
+  --color-brand-soft: #41291a;
+
+  --color-danger: #ff7b72;
+  --color-danger-soft: #45211f;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+}

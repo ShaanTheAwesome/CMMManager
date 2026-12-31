@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMM Manager design options</title>
+<style>
+  @font-face { font-family: Fraunces; font-weight: 100 900; src: url("../client/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url("../client/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #fbfaf8; color: #161616; padding: 24px 16px 48px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; }
+  h2 { margin: 32px 0 4px; }
+  p.note { color: #5c5c5c; font-size: 14px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .opt { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13px; }
+  .btn { background: #f0650a; color: #fff; font: 700 16px Inter, system-ui, sans-serif; padding: 10px 20px; border: 0; border-radius: 8px; }
+  .big { font-size: 26px; padding: 16px 32px; }
+  .stroke2 { -webkit-text-stroke: 2.5px #161616; paint-order: stroke fill; }
+  .stroke3 { -webkit-text-stroke: 4px #161616; paint-order: stroke fill; }
+  .border { border: 2px solid #161616; }
+  .themes { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .mock { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .logo { font: 600 20px Fraunces, Georgia, serif; color: #f0650a; }
+  .toggle { font-size: 16px; }
+  .body { padding: 16px; }
+  .body h3 { font-size: 24px; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .item { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .item small { display: block; color: var(--muted); margin-top: 2px; }
+  .item small.late { color: var(--danger); font-weight: 600; }
+  .chip { align-self: flex-start; border-radius: 99px; padding: 2px 10px; font-size: 12px; background: var(--soft); color: var(--accent); }
+  .bartrack { height: 8px; border-radius: 9px; background: var(--line); margin: 10px 0 14px; }
+  .bartrack span { display: block; width: 43%; height: 100%; border-radius: 9px; background: #f0650a; }
+  .link { color: var(--accent); font-size: 14px; font-weight: 600; }
+  .name { margin: 10px 2px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Design options</h1>
+  <p class="note">Nothing in the app has changed yet. Tell me the number or letter you like.</p>
+
+  <h2>1. Black outline around the button text</h2>
+  <p class="note">Top row is the real button size. Bottom row is enlarged so you can see the detail.</p>
+  <div class="row">
+    <div class="opt"><b>Now</b><button class="btn border" style="border-radius:99px">+ New action</button><button class="btn big border" style="border-radius:99px">Aa New</button></div>
+    <div class="opt"><b>1A. Thin text outline</b><button class="btn stroke2">+ New action</button><button class="btn big stroke2">Aa New</button></div>
+    <div class="opt"><b>1B. Thick text outline</b><button class="btn stroke3">+ New action</button><button class="btn big stroke3">Aa New</button></div>
+    <div class="opt"><b>1C. Thin text outline + button border</b><button class="btn stroke2 border">+ New action</button><button class="btn big stroke2 border">Aa New</button></div>
+  </div>
+
+  <h2>2. Corner shape</h2>
+  <p class="note">All shown with 1A.</p>
+  <div class="row">
+    <div class="opt"><b>2A. Slight (5px)</b><button class="btn big stroke2" style="border-radius:5px">New meeting</button></div>
+    <div class="opt"><b>2B. Medium (8px)</b><button class="btn big stroke2" style="border-radius:8px">New meeting</button></div>
+    <div class="opt"><b>2C. Softer (12px)</b><button class="btn big stroke2" style="border-radius:12px">New meeting</button></div>
+  </div>
+
+  <h2>3. Dark mode colours</h2>
+  <p class="note">Same orange (#F0650A) in all three. Only the dark surfaces differ.</p>
+  <div class="themes" id="themes"></div>
+</main>
+<script>
+  const themes = [
+    ['3A. Black', 'Highest contrast, the orange stands out most.', { bg: '#0d0d0d', card: '#171717', line: '#2e2e2e', text: '#f5f5f4', muted: '#a8a29e', accent: '#ff8a3d', soft: '#33200f', danger: '#ff6b61' }],
+    ['3B. Charcoal', 'Neutral grey, gentler on the eyes.', { bg: '#1c1c1e', card: '#27272a', line: '#3f3f46', text: '#f4f4f5', muted: '#b4b4bb', accent: '#ff9750', soft: '#41291a', danger: '#ff7b72' }],
+    ['3C. Warm dark', 'Brown-tinted, keeps the warm paper feel.', { bg: '#17120f', card: '#221b16', line: '#3b3029', text: '#f7f1ec', muted: '#b9aa9e', accent: '#ff8f45', soft: '#3d2614', danger: '#ff7066' }],
+  ]
+  document.getElementById('themes').innerHTML = themes.map(([name, note, c]) => `
+    <div>
+      <div class="mock" style="${Object.entries(c).map(([k, v]) => `--${k}:${v}`).join(';')}">
+        <div class="bar"><span class="logo">CMM Manager</span><span class="toggle">&#9728;</span></div>
+        <div class="body">
+          <h3>Good afternoon, Shaan</h3>
+          <div class="card">
+            <div class="item"><div>Confirm priest availability<small class="late">Overdue by 2 days</small></div><span class="chip">Task</span></div>
+            <div class="item"><div>Send flyer proof to the printer<small>Due tomorrow</small></div><span class="chip">Ongoing</span></div>
+          </div>
+          <div class="card">
+            Annual Yagna <div class="bartrack"><span></span></div>
+            <span class="link">All projects &rsaquo;</span>
+          </div>
+          <button class="btn stroke2" style="width:100%">Read the agenda</button>
+        </div>
+      </div>
+      <p class="name"><b>${name}.</b> ${note}</p>
+    </div>`).join('')
+</script>
+</body>
+</html>
